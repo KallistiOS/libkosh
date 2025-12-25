@@ -12,5 +12,5 @@ include $(KOS_BASE)/addons/Makefile.prefab
 
 # creates the kos link to the headers
 create_kos_link:
-	rm -f ../include/kosh
-	ln -s ../libkosh/include ../include/kosh
+	rm -f $(KOS_PORTS)/include/kosh
+	ln -s $(CURDIR)/include $(KOS_PORTS)/include/kosh
