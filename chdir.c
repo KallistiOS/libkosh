@@ -3,7 +3,8 @@
  *
  * (C) 2000 Jordan DeLong
  */
-#include <arch/types.h>
+
+#include <kos/fs.h>
 #include <kos/limits.h>
 #include <string.h>
 #include "kosh.h"

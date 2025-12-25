@@ -3,6 +3,8 @@
  *
  * (C) 2000 Jordan DeLong
  */
+
+#include <string.h>
 #include "kosh.h"
 #include "builtin.h"
 
