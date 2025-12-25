@@ -13,5 +13,4 @@ void kosh_builtins_init(void);
 void kosh_builtins_shutdown(void);
 
 #endif
-		
 
