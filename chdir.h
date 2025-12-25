@@ -11,4 +11,5 @@
 int makeabspath(char *buff, char *path, size_t size);
 int kosh_chdir(char *dir);
 
-#endif
+#endif  /* _KOSH_CHDIR_H */
+
