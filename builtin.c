@@ -414,7 +414,7 @@ void kosh_builtin_remove(const char * cmd) {
 }
 
 /* Setup all our builtins */
-void kosh_builtins_init() {
+void kosh_builtins_init(void) {
 	SLIST_INIT(&builtins);
 
 	/* table of the builtin commands, their help mesg,  and their handler funcs */
@@ -443,7 +443,7 @@ void kosh_builtins_init() {
 }
 
 /* Kill our list */
-void kosh_builtins_shutdown() {
+void kosh_builtins_shutdown(void) {
 	builtin_t * c, * n;
 
 	c = SLIST_FIRST(&builtins);

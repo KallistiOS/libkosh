@@ -7,7 +7,7 @@
 #include "builtin.h"
 
 /* read command line, try to execute builtin commands, otherwise externals (this coming soon) */
-void input_oneloop() {
+void input_oneloop(void) {
 	int argc;
 	char *argv[20];		/* limit to 20 args (should be plenty) */
 	char *str;

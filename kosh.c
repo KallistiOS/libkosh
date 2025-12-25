@@ -32,13 +32,13 @@ static void * kosh_thread(void *p) {
 	return NULL;
 }
 
-void kosh_join() {
+void kosh_join(void) {
 	assert( kosh_exit != KE_JOINED );
 	thd_join(thd, NULL);
 	kosh_exit = KE_JOINED;
 }
 
-int kosh_init() {
+int kosh_init(void) {
 	if (kosh_exit != KE_JOINED)
 		return -1;
 
@@ -48,7 +48,7 @@ int kosh_init() {
 	return 0;
 }
 
-void kosh_shutdown() {
+void kosh_shutdown(void) {
 	if (kosh_exit != KE_JOINED) {
 		kosh_exit = KE_YES;
 		kosh_join();
