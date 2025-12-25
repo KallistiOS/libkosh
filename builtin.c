@@ -4,10 +4,19 @@
  * (C) 2000 Jordan DeLong
  */
 
-#include <kos.h>
-#include <string.h>
 #include <ctype.h>
+#include <dirent.h>
+#include <malloc.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
 #include <sys/queue.h>
+
+#include <arch/arch.h>
+#include <dc/video.h>
+#include <kos/fs_romdisk.h>
+#include <kos/thread.h>
 #include "builtin.h"
 #include "chdir.h"
 #include "kosh.h"
@@ -56,7 +65,7 @@ static void builtin_exit(int argc, char *argv[]) {
 /* list the contents of the directory */
 static void builtin_ls(int argc, char *argv[]) {
     dirent_t *ent;
-    uint32 hnd;
+    uint32_t hnd;
     char dir[NAME_MAX];
     int lflag;
 
@@ -121,7 +130,7 @@ static void builtin_echo(int argc, char *argv[]) {
 
 /* cat text files to the screen */
 static void builtin_cat(int argc, char *argv[]) {
-    uint32 hnd;
+    uint32_t hnd;
     char buff[256];
     char fn[NAME_MAX];
     int cnt;
@@ -162,7 +171,7 @@ static void builtin_cat(int argc, char *argv[]) {
 static void builtin_hd(int argc, char *argv[]) {
     char fn[NAME_MAX];
     char buff[10];
-    uint32 hnd;
+    uint32_t hnd;
     int cnt;
 
     if (argc != 2) {
@@ -204,8 +213,8 @@ static void builtin_cp(int argc, char *argv[]) {
     char buff[256];
     char srcfn[NAME_MAX];
     char destfn[NAME_MAX];
-    uint32 src;
-    uint32 dest;
+    uint32_t src;
+    uint32_t dest;
     int cnt;
 
     if (argc != 3) {
@@ -321,7 +330,7 @@ static void builtin_mount_romdisk(int argc, char *argv[]) {
 
     /* Attempt to mount it */
     conio_printf("Mounting on %s...\n", argv[2]);
-    if (fs_romdisk_mount(argv[2], (const uint8 *)data, 1) < 0) {
+    if (fs_romdisk_mount(argv[2], (const uint8_t *)data, 1) < 0) {
         conio_printf("error: can't mount romdisk image\n");
         free(data);
         return;

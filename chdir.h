@@ -6,7 +6,7 @@
 #ifndef _KOSH_CHDIR_H
 #define _KOSH_CHDIR_H
 
-#include <arch/types.h>
+#include <stdint.h>
 
 int makeabspath(char *buff, char *path, size_t size);
 int kosh_chdir(char *dir);

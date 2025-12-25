@@ -6,7 +6,7 @@
 
 #include <stdio.h>
 #include <assert.h>
-#include <pthread.h>
+#include <kos/thread.h>
 #include "kosh.h"
 #include "chdir.h"
 #include "builtin.h"
