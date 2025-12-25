@@ -1,7 +1,7 @@
 /* Libkosh for KallistiOS ##version##
 
    kosh.h
-   (c)2002 Dan Potter
+   (c)2002 Megan Potter
 */
 
 #ifndef __KOSH_KOSH_H
