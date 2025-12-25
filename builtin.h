@@ -9,8 +9,8 @@
 /* the func */
 int kosh_builtin_command(int argc, char *argv[]);
 
-void kosh_builtins_init();
-void kosh_builtins_shutdown();
+void kosh_builtins_init(void);
+void kosh_builtins_shutdown(void);
 
 #endif
 		

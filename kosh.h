@@ -11,7 +11,7 @@
 
 extern volatile int kosh_exit;
 
-void input_oneloop();
+void input_oneloop(void);
 
 #endif
 
