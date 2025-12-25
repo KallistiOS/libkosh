@@ -13,5 +13,5 @@ extern volatile int kosh_exit;
 
 void input_oneloop(void);
 
-#endif
+#endif  /* _KOSH_KOSH_H */
 
