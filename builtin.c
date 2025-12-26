@@ -455,11 +455,9 @@ void kosh_builtins_init(void) {
 void kosh_builtins_shutdown(void) {
     builtin_t *c, *n;
 
-    c = SLIST_FIRST(&builtins);
-    while (c) {
-        n = SLIST_NEXT(c, list);
+    SLIST_FOREACH_SAFE(c, &builtins, list, n) {
+        SLIST_REMOVE(&builtins, c, builtin, list);
         free(c);
-        c = n;
     }
 
     SLIST_INIT(&builtins);
